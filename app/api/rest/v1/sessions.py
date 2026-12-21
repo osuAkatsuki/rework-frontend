@@ -28,7 +28,9 @@ async def create(
 ):
 
     password_md5 = hashlib.md5(password.encode()).hexdigest()
-    data = await sessions.create(ctx, username, password_md5)
+    # nginx sets it to the visitor's address. performance-service counts wrong passwords by it.
+    visitor_address = request.headers["X-Real-IP"]
+    data = await sessions.create(ctx, username, password_md5, visitor_address)
 
     if isinstance(data, ServiceError):
         return responses.flash(

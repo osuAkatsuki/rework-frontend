@@ -13,7 +13,12 @@ class SessionsRepo:
     def __init__(self, ctx: Context) -> None:
         self.ctx = ctx
 
-    async def create(self, username: str, password_md5: str) -> dict[str, Any]:
+    async def create(
+        self,
+        username: str,
+        password_md5: str,
+        visitor_address: str,
+    ) -> dict[str, Any]:
         uri = f"{self.BASE_URI}/api/v1/reworks/sessions"
         resp = await self.ctx.http.post(
             uri,
@@ -21,6 +26,7 @@ class SessionsRepo:
                 "username": username,
                 "password_md5": password_md5,
             },
+            headers={"X-Real-IP": visitor_address},
         )
         return resp.json()
 
