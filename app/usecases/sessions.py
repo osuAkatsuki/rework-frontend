@@ -13,10 +13,11 @@ async def create(
     ctx: Context,
     username: str,
     password_md5: str,
+    visitor_address: str,
 ) -> Union[LoginResponse, ServiceError]:
 
     s_repo = SessionsRepo(ctx)
-    resp = await s_repo.create(username, password_md5)
+    resp = await s_repo.create(username, password_md5, visitor_address)
 
     if not resp or not resp["success"]:
         return ServiceError.SESSIONS_INVALID_CREDENTIALS
