@@ -41,10 +41,10 @@ class PublicPagesTest(unittest.TestCase):
         }
         self.backend_requests = []
         backend = httpx.AsyncClient(
-            transport=httpx.MockTransport(self.backend_response)
+            transport=httpx.MockTransport(self.backend_response),
         )
         self.stack.enter_context(
-            patch("app.services.http.ServiceHTTP", return_value=backend)
+            patch("app.services.http.ServiceHTTP", return_value=backend),
         )
         self.client = self.stack.enter_context(TestClient(init_api()))
 
@@ -100,7 +100,9 @@ class PublicPagesTest(unittest.TestCase):
     def test_authenticated_queue(self) -> None:
         self.client.cookies.update({"user_id": "7", "session_token": "test-session"})
         response = self.assert_page(
-            "/rework/1/queue", "queue.html", "Test Rework Queue"
+            "/rework/1/queue",
+            "queue.html",
+            "Test Rework Queue",
         )
         self.assertEqual(response.context["user"].id, 7)
         self.assertIn('value="test-session"', response.text)
